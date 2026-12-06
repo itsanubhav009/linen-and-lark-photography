@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Linen &amp; Lark cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Inter:wght@400;500;600&display=block" rel="stylesheet" />
+<style>
+  :root { --paper: #f7f5f0; --paper2: #efece4; --ink: #111; --ink2: #34332f; --muted: #63625b; --olive: #6b7a4b; --olive-ink: #4f5c35; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100%; height: 100%; }
+  body { background: var(--paper); color: var(--ink); font-family: Inter, sans-serif; overflow: hidden; position: relative; }
+  body::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .06; z-index: 50;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .serif { font-family: Fraunces, serif; font-weight: 350; font-variation-settings: "opsz" 144; letter-spacing: -.02em; }
+  .amp { font-style: italic; color: var(--olive-ink); }
+  .label { font-size: 14px; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; color: var(--olive-ink); }
+  .code { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .print { position: absolute; background: #fffefb; padding: 12px 12px 0; border: 1px solid rgba(17,17,17,.14); box-shadow: 0 30px 70px -40px rgba(17,17,17,.5); }
+  .print img { display: block; width: 100%; border: 1px solid rgba(17,17,17,.08); }
+  .print .cap { display: flex; justify-content: space-between; padding: 9px 2px 10px; }
+  .phone { position: absolute; padding: 9px; border-radius: 44px; background: var(--ink); box-shadow: 0 50px 90px -40px rgba(17,17,17,.75); container-type: inline-size; }
+  .phone .scr { border-radius: 36px; overflow: hidden; background: var(--paper); }
+  .phone .status { height: 11cqw; display: flex; align-items: center; justify-content: space-between; padding: 1cqw 8cqw 0 9cqw; font: 600 4cqw Inter, sans-serif; }
+  .phone img { display: block; width: 100%; }
+  .strip { position: absolute; left: 0; right: 0; background: #151514; padding: 36px 0 58px; }
+  .strip::before, .strip::after { content: ""; position: absolute; left: 0; right: 0; height: 14px;
+    background: repeating-linear-gradient(90deg, transparent 0 14px, #efece4 14px 30px, transparent 30px 44px); opacity: .9;
+    -webkit-mask: linear-gradient(#000, #000); border-radius: 2px; }
+  .strip::before { top: 10px; } .strip::after { bottom: 10px; }
+  .strip .frames { display: flex; gap: 22px; padding: 0 22px; }
+  .strip .f { flex: none; position: relative; }
+  .strip .f img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .strip .f span { position: absolute; left: 0; bottom: -24px; font-size: 11px; letter-spacing: .16em; color: #c9c5b8; text-transform: uppercase; }
+  .rule { width: 84px; height: 1px; background: var(--olive); }
+</style>
+</head>
+<body>
+<script>
+const q = new URLSearchParams(location.search)
+const mode = q.get("mode") || "cover"
+const S = (n) => `../screenshots/${n}.png`
+const print = (img, style, capL = "", capR = "") => `<div class="print" style="${style}"><img src="${S(img)}"><div class="cap"><span class="code">${capL}</span><span class="code">${capR}</span></div></div>`
+const phone = (img, style) => `<div class="phone" style="${style}"><div class="scr"><div class="status"><span>9:41</span><span>●●●</span></div><img src="${S(img)}"></div></div>`
+const head = (code, title, sub) => `
+  <div style="position:absolute;left:96px;top:76px;right:96px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline">
+      <p class="serif" style="font-size:30px">Linen <span class="amp">&amp;</span> Lark</p>
+      <p class="code">Frame ${code} · booleanworks.com</p>
+    </div>
+    <h1 class="serif" style="font-size:72px;line-height:1.02;margin-top:30px">${title}</h1>
+    <p style="font-size:23px;line-height:1.45;margin-top:14px;color:var(--ink2);max-width:1100px">${sub}</p>
+  </div>`
+let html = ""
+if (mode === "cover") {
+  html = `
+  <div style="position:absolute;left:84px;top:92px;width:520px">
+    <p class="label">Wedding photography website</p>
+    <h1 class="serif" style="font-size:132px;line-height:.92;margin-top:26px">Linen <span class="amp">&amp;</span><br>Lark</h1>
+    <div class="rule" style="margin-top:36px"></div>
+    <p style="font-size:22px;line-height:1.5;margin-top:28px;color:var(--ink2)">A film-editorial site for wedding photographers: an instant date-availability checker, wedding stories told in order, and private client galleries with favourites and zip downloads.</p>
+    <p class="code" style="margin-top:30px">booleanworks.com</p>
+  </div>
+  ${print("desktop-home", "left:660px;top:92px;width:856px", "FR 01A — Home", "Bath · South West")}
+  <div class="strip" style="top:792px">
+    <div class="frames">
+      <div class="f" style="width:420px;height:262px"><img src="${S("desktop-availability")}"><span>02A — Availability</span></div>
+      <div class="f" style="width:420px;height:262px"><img src="${S("desktop-story-day")}"><span>03A — The day, in order</span></div>
+      <div class="f" style="width:420px;height:262px"><img src="${S("desktop-packages-compare")}"><span>04A — Packages</span></div>
+      <div class="f" style="width:420px;height:262px"><img src="${S("desktop-gallery")}"><span>05A — Client gallery</span></div>
+    </div>
+  </div>
+  ${phone("mobile-gallery", "left:1270px;top:470px;width:268px")}`
+} else if (mode === "fiverr" || mode === "og") {
+  const og = mode === "og"
+  html = `
+  <div style="position:absolute;left:56px;top:${og ? 64 : 76}px;width:${og ? 430 : 470}px">
+    <p class="label" style="font-size:12px">Wedding photography website</p>
+    <h1 class="serif" style="font-size:${og ? 88 : 98}px;line-height:.92;margin-top:20px">Linen <span class="amp">&amp;</span><br>Lark</h1>
+    <p style="font-size:${og ? 19 : 21}px;line-height:1.5;margin-top:22px;color:var(--ink2)">Instant date checker, wedding stories and private galleries with favourites and zip downloads.</p>
+  </div>
+  ${print("desktop-home", `left:${og ? 520 : 560}px;top:${og ? 56 : 66}px;width:${og ? 640 : 680}px;padding:9px 9px 0`, "FR 01A", "Home")}
+  ${phone("mobile-gallery", `left:${og ? 455 : 500}px;top:${og ? 228 : 300}px;width:${og ? 180 : 210}px;padding:7px;border-radius:32px`)}`
+} else if (mode === "dribbble") {
+  html = `
+  <div style="position:absolute;left:84px;top:78px;right:84px;display:flex;justify-content:space-between;align-items:baseline">
+    <p class="serif" style="font-size:34px">Linen <span class="amp">&amp;</span> Lark</p>
+    <p class="code">Is your date free?</p>
+  </div>
+  ${print("detail-availability", "left:120px;top:160px;width:1360px;padding:22px 22px 0", "FR 02A — Availability checker", "Instant answer")}
+  <p class="serif" style="position:absolute;left:84px;bottom:66px;font-size:30px;font-style:italic;color:var(--muted)">Booked, limited or free in a second, with open dates either side.</p>`
+} else if (mode === "frame") {
+  html = `${head(q.get("code"), q.get("title"), q.get("sub"))}
+  ${print(q.get("shot"), "left:96px;top:336px;width:1408px", "FR " + q.get("code") + "A", "Linen &amp; Lark")}`
+} else if (mode === "phones") {
+  const shots = (q.get("shots") || "").split(",")
+  html = `${head(q.get("code"), q.get("title"), q.get("sub"))}
+  ${shots.map((s, i) => phone(s, `left:${230 + i * 410}px;top:${i === 1 ? 330 : 380}px;width:330px`)).join("")}`
+}
+document.body.insertAdjacentHTML("beforeend", html)
+</script>
+</body>
+</html>

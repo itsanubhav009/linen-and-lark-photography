@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+/*
+ * Linen & Lark design system: film editorial.
+ * Paper, ink and one muted olive. Fraunces for display, Inter for text.
+ * Every colour, type size, space, radius, shadow and motion token lives here.
+ */
+:root {
+  --ll-paper: #f7f5f0;
+  --ll-paper-2: #efece4;
+  --ll-paper-3: #e4e0d5;
+  --ll-ink: #111111;
+  --ll-ink-2: #34332f;
+  --ll-muted: #63625b;
+  --ll-line: #d9d5ca;
+  --ll-olive: #6b7a4b;
+  --ll-olive-ink: #4f5c35;
+  --ll-olive-wash: #e3e6d6;
+  --ll-amber: #8a5410;
+  --ll-amber-wash: #f2e6d0;
+  --ll-rust: #9a2f22;
+  --ll-rust-wash: #f1ddd8;
+
+  --ll-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ll-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ll-fast: 180ms;
+  --ll-med: 420ms;
+  --ll-slow: 900ms;
+}
+
+@theme inline {
+  --color-paper: var(--ll-paper);
+  --color-paper-2: var(--ll-paper-2);
+  --color-paper-3: var(--ll-paper-3);
+  --color-ink: var(--ll-ink);
+  --color-ink-2: var(--ll-ink-2);
+  --color-muted: var(--ll-muted);
+  --color-line: var(--ll-line);
+  --color-olive: var(--ll-olive);
+  --color-olive-ink: var(--ll-olive-ink);
+  --color-olive-wash: var(--ll-olive-wash);
+  --color-amber: var(--ll-amber);
+  --color-amber-wash: var(--ll-amber-wash);
+  --color-rust: var(--ll-rust);
+  --color-rust-wash: var(--ll-rust-wash);
+
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.16em;
+  --text-display: clamp(2.75rem, 1.6rem + 4vw, 5.25rem);
+  --text-display--line-height: 0.98;
+  --text-h1: clamp(2.375rem, 1.7rem + 3vw, 4.25rem);
+  --text-h1--line-height: 1.02;
+  --text-h2: clamp(1.875rem, 1.45rem + 1.8vw, 3rem);
+  --text-h2--line-height: 1.08;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-lede: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-lede--line-height: 1.6;
+
+  --radius-ll: 2px;
+  --shadow-print: 0 1px 0 rgb(17 17 17 / 0.04), 0 18px 40px -24px rgb(17 17 17 / 0.35);
+  --shadow-lift: 0 24px 60px -30px rgb(17 17 17 / 0.45);
+
+  --ease-film: var(--ll-ease);
+  --ease-film-out: var(--ll-ease-out);
+  --animate-develop: develop var(--ll-slow) var(--ll-ease-out) both;
+
+  @keyframes drift {
+    from { transform: scale(1.06); }
+    to { transform: scale(1); }
+  }
+  @keyframes develop {
+    from { opacity: 0; transform: translateY(6px); filter: saturate(0.4); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--ll-paper);
+    color: var(--ll-ink);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--ll-paper);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--ll-olive-wash); color: var(--ll-ink); }
+  :focus-visible {
+    outline: 2px solid var(--ll-ink);
+    outline-offset: 3px;
+  }
+  .on-photo :focus-visible { outline-color: var(--ll-paper); }
+  @media (min-width: 768px) { .md-on-photo :focus-visible { outline-color: var(--ll-paper); } }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; font-optical-sizing: auto; text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+  .ll-container { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 768px) { .ll-container { padding-inline: 2.5rem; } }
+  .ll-label { font-size: var(--text-label); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; }
+  .ll-frame-code { font-variant-numeric: tabular-nums; letter-spacing: 0.12em; font-size: 0.6875rem; text-transform: uppercase; }
+
+  .ll-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    min-height: 3rem; padding-inline: 1.5rem; border-radius: var(--radius-ll);
+    font-size: 0.9375rem; font-weight: 500; letter-spacing: 0.01em;
+    transition: background-color var(--ll-fast) var(--ll-ease), color var(--ll-fast) var(--ll-ease), border-color var(--ll-fast) var(--ll-ease), transform var(--ll-fast) var(--ll-ease);
+  }
+  .ll-btn:active { transform: translateY(1px); }
+  .ll-btn-ink { background: var(--ll-ink); color: var(--ll-paper); }
+  .ll-btn-ink:hover { background: #2a2a27; }
+  .ll-btn-line { border: 1px solid var(--ll-ink); color: var(--ll-ink); }
+  .ll-btn-line:hover { background: var(--ll-ink); color: var(--ll-paper); }
+  .ll-btn-paper { background: var(--ll-paper); color: var(--ll-ink); }
+  .ll-btn-paper:hover { background: #fff; }
+  .ll-btn[disabled], .ll-btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+
+  .ll-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); transition: text-decoration-color var(--ll-fast) var(--ll-ease); }
+  .ll-link:hover { text-decoration-color: currentColor; }
+
+  .ll-input {
+    width: 100%; min-height: 3rem; padding: 0.75rem 0.9rem; border-radius: var(--radius-ll);
+    background: #fffefb; border: 1px solid #a9a69c; color: var(--ll-ink); font-size: 1rem;
+    transition: border-color var(--ll-fast) var(--ll-ease), box-shadow var(--ll-fast) var(--ll-ease);
+  }
+  .ll-input:hover { border-color: var(--ll-ink-2); }
+  .ll-input:focus-visible { outline: none; border-color: var(--ll-ink); box-shadow: 0 0 0 3px rgb(17 17 17 / 0.12); }
+  .ll-input[aria-invalid="true"] { border-color: var(--ll-rust); }
+
+  /* Film grain: a static tile, no blend modes or filters at runtime. */
+  .ll-grain {
+    pointer-events: none; position: fixed; inset: 0; z-index: 60; opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+  }
+
+  /* Horizontal story strips */
+  .ll-strip { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 0.25rem; }
+  .ll-strip::-webkit-scrollbar { display: none; }
+  .ll-strip > * { scroll-snap-align: start; flex: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}
+
+/* PhotoSwipe heart button */
+.pswp__button--ll-fav .ll-heart { fill: none; stroke: #fff; stroke-width: 1.8; }
+.pswp__button--ll-fav.is-fav .ll-heart { fill: #fff; }
+.pswp__button--ll-fav .pswp__icn { width: 26px; height: 26px; top: 17px; left: 17px; }
+.pswp__button--ll-fav { width: 60px; }

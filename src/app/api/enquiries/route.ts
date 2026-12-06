@@ -30,7 +30,7 @@ export async function POST(req: Request) {
   if (!parsed.success) return Response.json({ error: "Some details are missing or invalid.", issues: parsed.error.issues.map((i) => i.path.join(".")) }, { status: 400 })
   const e = parsed.data
 
-  const db = supabaseAdmin()
+  const db = await supabaseAdmin()
   if (!db) return Response.json({ ok: true, stored: "browser" })
 
   const { error } = await db.from("enquiries").insert({

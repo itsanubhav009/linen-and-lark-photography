@@ -1,5 +1,5 @@
 import "server-only"
-import { createClient, type SupabaseClient } from "@supabase/supabase-js"
+import type { SupabaseClient } from "@supabase/supabase-js"
 
 /**
  * Supabase adapter for real client galleries and enquiries.
@@ -13,15 +13,20 @@ export const bucket = process.env.SUPABASE_GALLERY_BUCKET || "galleries"
 
 export const supabaseEnabled = () => Boolean(url && anon && service)
 
+// The SDK is imported only when keys are set, so demo-mode functions stay small and cold-start fast.
 let admin: SupabaseClient | null = null
-export function supabaseAdmin() {
+export async function supabaseAdmin() {
   if (!supabaseEnabled()) return null
-  admin ??= createClient(url!, service!, { auth: { persistSession: false, autoRefreshToken: false } })
+  if (!admin) {
+    const { createClient } = await import("@supabase/supabase-js")
+    admin = createClient(url!, service!, { auth: { persistSession: false, autoRefreshToken: false } })
+  }
   return admin
 }
 /** A fresh anon client per request, used only to check a gallery password with Supabase Auth. */
-export function supabaseAnon() {
+export async function supabaseAnon() {
   if (!supabaseEnabled()) return null
+  const { createClient } = await import("@supabase/supabase-js")
   return createClient(url!, anon!, { auth: { persistSession: false, autoRefreshToken: false } })
 }
 
@@ -32,10 +37,10 @@ export type RealPhoto = { key: string; src: string; width: number; height: numbe
  * signed URLs (1 hour) for the photos listed in gallery_photos.
  */
 export async function unlockRealGallery(slug: string, password: string): Promise<RealPhoto[] | "not-found" | "wrong-password"> {
-  const db = supabaseAdmin()!
+  const db = (await supabaseAdmin())!
   const { data: gallery } = await db.from("galleries").select("access_email").eq("slug", slug).maybeSingle()
   if (!gallery) return "not-found"
-  const { error } = await supabaseAnon()!.auth.signInWithPassword({ email: gallery.access_email, password })
+  const { error } = await (await supabaseAnon())!.auth.signInWithPassword({ email: gallery.access_email, password })
   if (error) return "wrong-password"
   const { data: rows, error: rowsError } = await db.from("gallery_photos").select("path, width, height, alt").eq("slug", slug).order("position")
   if (rowsError || !rows?.length) return []

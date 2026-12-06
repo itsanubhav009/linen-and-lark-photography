@@ -84,7 +84,16 @@ Nothing is required. See `.env.example` and `supabase/schema.sql`.
 
 Mobile, measured on the live site with Lighthouse 13.7.
 
-LIGHTHOUSE_TABLE
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/` home | 100 | 100 | 100 | 100 | 1.8 s | 0 |
+| `/stories` | 98 | 100 | 100 | 100 | 2.4 s | 0 |
+| `/stories/maya-and-theo` | 98 | 100 | 100 | 100 | 2.3 s | 0 |
+| `/packages` | 100 | 100 | 100 | 100 | 0.9 s | 0 |
+| `/availability` | 100 | 100 | 100 | 100 | 0.9 s | 0 |
+| `/galleries/maya-and-theo` | 100 | 100 | 100 | 100 | 1.0 s | 0 |
+
+Measured 6 December 2026.
 
 SEO note: Linen & Lark is a sample business, so every page is `noindex` for all search engines and can never rank as a real photographer. Only the Internet Archive's crawler is allowed, which is why Lighthouse's crawlability check passes.
 

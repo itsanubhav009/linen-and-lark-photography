@@ -151,7 +151,7 @@ function CalendarAdmin() {
         renderBadge={(iso) => (overrides[iso] ? <span className="absolute right-1 top-1 size-1.5 rounded-full bg-ink/60" aria-hidden="true" /> : null)}
       />
       <div>
-        <h3 className="font-display text-h3">Edit the diary</h3>
+        <h2 className="font-display text-h3">Edit the diary</h2>
         <p className="mt-3 max-w-prose text-ink-2">Click a date to cycle it: available, limited, booked. Changes show straight away in the public availability checker in this browser. A small dot marks dates you&rsquo;ve changed.</p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           {(["available", "limited", "booked"] as const).map((s) => <StatusPill key={s} state={s} />)}

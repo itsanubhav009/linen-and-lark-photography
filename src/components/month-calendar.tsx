@@ -67,7 +67,7 @@ export function MonthCalendar({ month, onMonth, selected, focusDate, onFocusDate
   return (
     <div ref={ref} data-testid={testId}>
       <div className="flex items-center justify-between gap-4">
-        <h3 className="font-display text-h3" aria-live="polite" data-testid={`${testId}-month`}>{formatMonth(month)}</h3>
+        <h2 className="font-display text-h3" aria-live="polite" data-testid={`${testId}-month`}>{formatMonth(month)}</h2>
         <div className="flex gap-1">
           <button type="button" onClick={() => canPrev && onMonth(addMonths(month, -1))} aria-disabled={!canPrev} className="inline-flex size-11 items-center justify-center border border-line hover:border-ink aria-disabled:opacity-40" aria-label="Previous month" data-testid={`${testId}-prev`}>
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>

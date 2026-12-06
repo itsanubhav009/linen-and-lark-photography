@@ -12,7 +12,6 @@ import { ToggleGroup } from "radix-ui"
 import type { AlbumPhoto } from "@/lib/photo-types"
 import { openLightbox } from "@/lib/lightbox"
 import { favStore, unlockStore } from "@/lib/favourites"
-import { useHydrated } from "@/lib/store"
 import { PasswordGate } from "./password-gate"
 
 type P = AlbumPhoto & { [key: string]: unknown }
@@ -21,9 +20,9 @@ type View = "all" | "favs" | "picks"
 export type GalleryInfo = { slug: string; couple: string; dateLabel: string; venue: string; count: number }
 
 export function ClientGallery({ info }: { info: GalleryInfo }) {
-  const hydrated = useHydrated()
+  // Server snapshot is null, so the password gate is server-rendered (fast LCP); a tab
+  // that already unlocked this gallery switches to the photos right after hydration.
   const unlocked = unlockStore(info.slug).useValue()
-  if (!hydrated) return <GallerySkeleton />
   if (!unlocked) return <PasswordGate slug={info.slug} couple={info.couple} onUnlock={(v) => unlockStore(info.slug).set(v)} />
   return <Unlocked info={info} photos={unlocked.photos} />
 }
